@@ -17,7 +17,7 @@ test.skip('error login', async ({browser})=>{
     
 
 });
-test.skip('day1 with page fixtures login to orangehrm', async ({page})=>{
+test.skip('Login', async ({page})=>{
 
     await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login', { waitUntil: 'domcontentloaded' });
     console.log(await page.title());
@@ -41,11 +41,8 @@ test.skip('day1 with page fixtures login to orangehrm', async ({page})=>{
 
 test.skip("UI validation", async ({page})=>{
 
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login', { waitUntil: 'domcontentloaded' });
-
-    await page.locator("[name='username']").fill('Admin');
-    await page.locator("[type='password']").fill('admin123');
-    await page.locator('.oxd-button').click();
+    await login(page);
+    
     await page.waitForURL('https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index');
 
     await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers');
